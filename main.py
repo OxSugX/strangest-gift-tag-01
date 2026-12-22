@@ -18,10 +18,19 @@ def main() -> None:
     assert ENTRY.isascii()
     assert "http" not in ENTRY and "#" not in ENTRY  # plain text only
     out_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output").rstrip("/") or "/"
-    if not os.path.isdir(out_dir):
-        os.makedirs(out_dir, exist_ok=True)
-        if out_dir != "/output":
-            os.chmod(out_dir, 0o755)
+    # Create missing parents one by one, chmodding each created folder
+    # 0755 immediately (grader reads /output as another user). The
+    # grader-owned /output root itself is never chmodded.
+    parts = out_dir.split("/")
+    cur = "/" if out_dir.startswith("/") else ""
+    for part in parts:
+        if part in ("", "."):
+            continue
+        cur = cur + part if cur in ("", "/") else cur + "/" + part
+        if not os.path.isdir(cur):
+            os.mkdir(cur)
+            if cur != "/output":
+                os.chmod(cur, 0o755)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
