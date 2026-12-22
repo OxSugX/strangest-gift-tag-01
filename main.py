@@ -7,7 +7,7 @@ entry.txt UTF-8, 1 to 120 characters, one line.
 
 import os
 
-ENTRY = 'To: Me. From: Me, in March. You knew December-you would need proof you once had taste.'
+ENTRY = 'To: Me. From: March Me, who still believed in you. December-you needed proof taste existed once.'
 LIMIT = 120
 
 
